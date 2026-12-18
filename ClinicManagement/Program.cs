@@ -3,6 +3,8 @@ using ClinicManagement.Contexts;
 using ClinicManagement.Profiles;
 using ClinicManagement.Repository.Classes;
 using ClinicManagement.Repository.Interface;
+using ClinicManagement.Services.Classes;
+using ClinicManagement.Services.Interface;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClinicManagement
@@ -28,6 +30,9 @@ namespace ClinicManagement
             });
 
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IClinicService, ClinicService>();
+
+
             builder.Services.AddAutoMapper(config =>
             {
                 config.AddProfile(new MappingProfile());

@@ -14,6 +14,7 @@ namespace ClinicManagement.Repository.Classes
         public GenericRepository(ClinicDbContext dbContext)
         {
             this._dbContext = dbContext;
+            _set = dbContext.Set<TEntity>();
         }
 
         public async Task<int> AddAsync(TEntity entity, CancellationToken ct = default)
