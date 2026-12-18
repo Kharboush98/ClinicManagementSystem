@@ -1,0 +1,47 @@
+﻿using ClinicManagement.Contexts;
+using ClinicManagement.Entities;
+using ClinicManagement.Repository.Interface;
+using Microsoft.EntityFrameworkCore;
+
+namespace ClinicManagement.Repository.Classes
+{
+    public class GenericRepository<TEntity> : IGenericRepository<TEntity> where TEntity : BaseEntity
+    {
+        private readonly ClinicDbContext _dbContext;
+        private readonly DbSet<TEntity> _set;
+
+
+        public GenericRepository(ClinicDbContext dbContext)
+        {
+            this._dbContext = dbContext;
+        }
+
+        public async Task<int> AddAsync(TEntity entity, CancellationToken ct = default)
+        {
+            _set.Add(entity);
+            return await _dbContext.SaveChangesAsync(ct);
+        }
+
+        public async Task<int> DeleteAsync(TEntity entity, CancellationToken ct = default)
+        {
+            _set.Remove(entity);
+            return await _dbContext.SaveChangesAsync(ct);
+        }
+
+        public async Task<int> UpdateAsync(TEntity entity, CancellationToken ct = default)
+        {
+            _set.Update(entity);
+            return await _dbContext.SaveChangesAsync(ct);
+        }
+
+        public async Task<IEnumerable<TEntity>> GetAllAsync(CancellationToken ct = default)
+        {
+            return await _set.AsNoTracking().ToListAsync(ct);
+        }
+
+        public async Task<TEntity?> GetByIdAsync(int id, CancellationToken ct = default)
+        {
+            return await _set.FindAsync([id], ct);
+        }
+    }
+}
