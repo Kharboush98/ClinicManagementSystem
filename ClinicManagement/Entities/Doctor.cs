@@ -2,7 +2,7 @@
 
 namespace ClinicManagement.Entities
 {
-    public class Doctor
+    public class Doctor : BaseEntity
     {
         public string FullName { get; set; } = default!;
         public string Email { get; set; } = default!;
