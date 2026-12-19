@@ -7,5 +7,10 @@
         public string Location { get; set; } = default!;
         public string Phone { get; set; } = default!;
         public bool IsActive { get; set; } = true;
+
+        // M Doctors
+        public ICollection<Doctor> Doctors { get; set; } = new List<Doctor>();
+
     }
 }
+ 
