@@ -1,0 +1,41 @@
+﻿using ClinicManagement.DTOs.Clinics;
+using ClinicManagement.DTOs.Doctors;
+using ClinicManagement.Services.Classes;
+using ClinicManagement.Services.Interface;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ClinicManagement.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class DoctorsController : ControllerBase
+    {
+        private readonly IDoctorService _doctorService;
+
+        public DoctorsController(IDoctorService doctorService)
+        {
+            this._doctorService = doctorService;
+        }
+
+        [HttpGet] // Get BaseUrl/api/Doctors
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<ActionResult<IEnumerable<DoctorDto>>> GetAll(CancellationToken ct)
+        {
+            var doctors = await _doctorService.GetAllAsync(ct);
+            return Ok(doctors);
+        }
+
+        [HttpGet("{id:int}")] // Get BaseUrl/api/doctors/1
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<DoctorDto>> GetById(int id, CancellationToken ct)
+        {
+            var doctor = await _doctorService.GetByIdAsync(id, ct);
+            if (doctor is null)
+                return NotFound();
+
+            return Ok(doctor);
+        }
+    }
+}
