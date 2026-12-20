@@ -22,7 +22,9 @@ namespace ClinicManagement.Profiles
 
         private void MapDoctor()
         {
-            CreateMap<Doctor, DoctorDto>();
+            CreateMap<Doctor, DoctorDto>()
+                .ForMember(dest => dest.ClinicName, opt => opt.MapFrom(src => src.Clinic.Name));
+
             CreateMap<CreateDoctorDto, Doctor>();
             CreateMap<UpdateDoctorDto, Doctor >();
         }

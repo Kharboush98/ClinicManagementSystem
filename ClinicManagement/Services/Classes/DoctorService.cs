@@ -9,10 +9,10 @@ namespace ClinicManagement.Services.Classes
 {
     public class DoctorService : IDoctorService
     {
-        private readonly IGenericRepository<Doctor> _doctorRepo;
+        private readonly IDoctorRepository _doctorRepo;
         private readonly IMapper _mapper;
 
-        public DoctorService(IGenericRepository<Doctor> doctorRepo, IMapper mapper)
+        public DoctorService(IDoctorRepository doctorRepo, IMapper mapper)
         {
             this._doctorRepo = doctorRepo;
             this._mapper = mapper;
@@ -20,13 +20,13 @@ namespace ClinicManagement.Services.Classes
 
         public async Task<IEnumerable<DoctorDto>> GetAllAsync(CancellationToken ct = default)
         {
-            var doctors = await _doctorRepo.GetAllAsync(ct);
+            var doctors = await _doctorRepo.GetAllDoctorsWithClinicsAsync(ct: ct);
             return _mapper.Map<IEnumerable<DoctorDto>>(doctors);
         }
 
         public async Task<DoctorDto?> GetByIdAsync(int id, CancellationToken ct = default)
         {
-            var doctor = await _doctorRepo.GetByIdAsync(id, ct);
+            var doctor = await _doctorRepo.GetDoctorByIdWithClinicAsync(id, ct);
             if (doctor is null)
                 return null;
 
