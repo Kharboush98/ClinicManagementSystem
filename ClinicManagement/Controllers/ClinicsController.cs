@@ -38,7 +38,7 @@ namespace ClinicManagement.Controllers
         }
 
         [HttpPost]
-        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<ClinicDto>> Create(CreateClinicDto clinicDto, CancellationToken ct)
         {
@@ -47,7 +47,7 @@ namespace ClinicManagement.Controllers
         }
 
         [HttpPut("{id:int}")] 
-        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult> Update(int id, UpdateClinicDto clinicDto, CancellationToken ct)
@@ -57,7 +57,7 @@ namespace ClinicManagement.Controllers
         }
 
         [HttpPatch("{id:int}/status")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<ActionResult> ChangeResult(int id, UpdateClinicStatusDto clinicDto, CancellationToken ct)

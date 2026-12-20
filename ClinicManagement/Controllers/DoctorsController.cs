@@ -37,5 +37,14 @@ namespace ClinicManagement.Controllers
 
             return Ok(doctor);
         }
+
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<ActionResult<DoctorDto>> CreateAsync(CreateDoctorDto doctorDto, CancellationToken ct)
+        {
+            var doctor = await _doctorService.CreateAsync(doctorDto, ct);
+            return CreatedAtAction(nameof(GetById), new { id = doctor.Id }, doctor);
+        }
     }
 }

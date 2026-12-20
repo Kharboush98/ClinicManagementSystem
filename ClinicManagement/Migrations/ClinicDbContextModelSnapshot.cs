@@ -111,7 +111,14 @@ namespace ClinicManagement.Migrations
                     b.HasIndex("Phone")
                         .IsUnique();
 
-                    b.ToTable("Doctors");
+                    b.ToTable("Doctors", t =>
+                        {
+                            t.HasCheckConstraint("CK_Doctor_YearsOfExperience", "YearsOfExperience >= 0");
+
+                            t.HasCheckConstraint("CK_Email", "Email Like '_%@_%._%'");
+
+                            t.HasCheckConstraint("CK_Phone", "Len(Phone) = 11 And (Phone like '010%' or Phone like '011%' or Phone like '012%' or Phone like '015%')");
+                        });
                 });
 
             modelBuilder.Entity("ClinicManagement.Entities.Doctor", b =>
