@@ -4,3 +4,7 @@ GET {{ClinicManagement_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+
+### Get all doctors
+GET {{ClinicManagement_HostAddress}}/api/doctors
+Accept: application/json
