@@ -46,5 +46,24 @@ namespace ClinicManagement.Controllers
             var doctor = await _doctorService.CreateAsync(doctorDto, ct);
             return CreatedAtAction(nameof(GetById), new { id = doctor.Id }, doctor);
         }
+
+        [HttpPut("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult> Update(int id, UpdateDoctorDto doctorDto, CancellationToken ct)
+        {
+            var res = await _doctorService.UpdateAsync(id, doctorDto, ct);
+            return res ? NoContent() : NotFound();
+        }
+
+        [HttpDelete("{id:int}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult> Delete(int id, CancellationToken ct)
+        {
+            var res = await _doctorService.DeleteAsync(id, ct);
+            return res ? NoContent() : NotFound();
+        }
     }
 }
