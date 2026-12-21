@@ -2,6 +2,7 @@
 using ClinicManagement.Entities;
 using ClinicManagement.Repository.Interface;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace ClinicManagement.Repository.Classes
 {
@@ -43,6 +44,11 @@ namespace ClinicManagement.Repository.Classes
         public async Task<TEntity?> GetByIdAsync(int id, CancellationToken ct = default)
         {
             return await _set.FindAsync([id], ct);
+        }
+
+        public async Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken ct = default)
+        {
+            return await _set.AnyAsync(predicate, ct);
         }
     }
 }

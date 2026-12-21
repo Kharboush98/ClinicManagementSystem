@@ -1,4 +1,5 @@
 ﻿using ClinicManagement.Entities;
+using System.Linq.Expressions;
 
 namespace ClinicManagement.Repository.Interface
 {
@@ -9,5 +10,6 @@ namespace ClinicManagement.Repository.Interface
         Task<int> AddAsync(TEntity entity, CancellationToken ct = default);
         Task<int> UpdateAsync(TEntity entity, CancellationToken ct = default);
         Task<int> DeleteAsync(TEntity entity, CancellationToken ct = default);
+        Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate ,CancellationToken ct = default);
     }
 }
