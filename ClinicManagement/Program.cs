@@ -1,5 +1,6 @@
 
 using ClinicManagement.Contexts;
+using ClinicManagement.Exceptions;
 using ClinicManagement.Profiles;
 using ClinicManagement.Repository.Classes;
 using ClinicManagement.Repository.Interface;
@@ -40,11 +41,17 @@ namespace ClinicManagement
                 config.AddProfile(new MappingProfile());
             });
 
-            var app = builder.Build();
 
+            builder.Services.AddExceptionHandler<GlobalExceptionHandler>().AddProblemDetails();
+            //builder.Services.AddProblemDetails();
+
+            var app = builder.Build();
             await app.MigrateAndSeedAsync();
 
             // Configure the HTTP request pipeline.
+
+            app.UseExceptionHandler();
+
             if (app.Environment.IsDevelopment())
             {
                 //app.MapOpenApi();
