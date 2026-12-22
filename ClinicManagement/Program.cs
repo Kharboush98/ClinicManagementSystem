@@ -34,6 +34,7 @@ namespace ClinicManagement
             builder.Services.AddScoped<IClinicService, ClinicService>();
             builder.Services.AddScoped<IDoctorService, DoctorService>();
             builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
+            builder.Services.AddScoped<IPatientService, PatientService>();
 
 
             builder.Services.AddAutoMapper(config =>
